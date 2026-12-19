@@ -67,6 +67,7 @@
     --bakgrund-farg: rgb(248, 249, 250);
     --border-farg: rgb(100, 116, 139);
     --text-farg: rgb(15, 23, 42);
+    --anchor-farg: rgb(0, 42, 100);
     --box-shadow: rgba(15, 23, 42, 0.1) 0px 4px 20px 0px;
 
     --accent-farg: rgb(217, 119, 6);
@@ -88,6 +89,7 @@
   --bakgrund-farg: rgb(248, 249, 250);
   --border-farg: rgb(100, 116, 139);
   --text-farg: rgb(15, 23, 42);
+  --anchor-farg: rgb(199, 221, 255);
   --box-shadow: rgba(15, 23, 42, 0.1) 0px 4px 20px 0px;
 
   --accent-farg: rgb(217, 119, 6);

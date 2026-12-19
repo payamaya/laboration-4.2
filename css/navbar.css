@@ -89,30 +89,23 @@ site-header {
 }
 
 .meny-lista a {
-  color: var(--vit-farg);
-  font-weight: bold;
   padding: var(--avstand-sm) var(--avstand-md);
   display: block;
   border-radius: 4px;
-}
-
-.meny-lista a.aktiv {
-  background-color: var(--sekundar-farg);
-  color: var(--bakgrund-farg);
-}
-.meny-lista a:hover:not(.aktiv) {
-  color: var(--sekundar-farg);
-}
-
-.meny-lista a {
-  color: var(--vit-farg);
+  color: var(--anchor-farg);
   font-weight: bold;
-  padding: var(--avstand-sm) var(--avstand-md);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--avstand-sm);
-  border-radius: 4px;
+}
+
+.meny-lista a.aktiv {
+  background-color: var(--primar-farg);
+  /* color: var(--bakgrund-farg); */
+}
+.meny-lista a:hover:not(.aktiv) {
+  color: var(--sekundar-farg);
 }
 
 .meny-ikon {
