@@ -120,6 +120,43 @@ site-header {
   height: 2rem;
   object-fit: contain;
 }
+
+.header-kontroller {
+  display: flex;
+  align-items: center;
+  gap: var(--avstand-md);
+  margin-left: auto;
+}
+
+.tema-knapp {
+  background-color: var(--sekundar-farg);
+  color: var(--text-farg);
+  border: 2px solid var(--border-farg);
+  border-radius: 6px;
+  padding: var(--avstand-xs) var(--avstand-sm);
+  font-size: 1.4rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tema-knapp:hover {
+  border-color: var(--accent-farg);
+}
+
+@media (min-width: 768px) {
+  .header-kontroller {
+    margin-left: 0;
+  }
+
+  .navigering {
+    margin-left: auto;
+    margin-right: var(--avstand-md);
+  }
+}
 /* =====================MEDIA QUERY===================== */
 /* ===================================================== */
 

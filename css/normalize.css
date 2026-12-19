@@ -54,8 +54,13 @@
 /* =========================================
    KOMPLEMENT: LJUST FÄRGTEMA (WCAG-anpassat)
    ========================================= */
+/* =========================================
+   KOMPLEMENT: LJUST FÄRGTEMA (WCAG-anpassat)
+   Aktiveras vid ljust systemtema (om användaren inte valt dark)
+   ELLER när användaren klickat fram ljust tema manuellt
+   ========================================= */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme='dark']) {
     --primar-farg: rgb(0, 75, 135);
     --nav-bakgrund: rgb(15, 44, 89);
     --sekundar-farg: rgb(230, 238, 246);
@@ -64,18 +69,36 @@
     --text-farg: rgb(15, 23, 42);
     --box-shadow: rgba(15, 23, 42, 0.1) 0px 4px 20px 0px;
 
-    /* UPPMÄRKSAM FÄRG & FOKUS */
     --accent-farg: rgb(217, 119, 6);
     --fokus-ram: rgb(255, 153, 0);
     --fokus-kontrast: rgb(15, 44, 89);
     --input-fokus-bg: rgb(255, 251, 235);
 
-    /* SEMANTISKA FÄRGER (Anpassade för ljus bakgrund) */
     --success-farg: rgb(21, 128, 61);
     --varning-farg: rgb(180, 83, 9);
     --error-farg: rgb(185, 28, 28);
     --info-farg: rgb(29, 78, 216);
   }
+}
+
+:root[data-theme='light'] {
+  --primar-farg: rgb(0, 75, 135);
+  --nav-bakgrund: rgb(15, 44, 89);
+  --sekundar-farg: rgb(230, 238, 246);
+  --bakgrund-farg: rgb(248, 249, 250);
+  --border-farg: rgb(100, 116, 139);
+  --text-farg: rgb(15, 23, 42);
+  --box-shadow: rgba(15, 23, 42, 0.1) 0px 4px 20px 0px;
+
+  --accent-farg: rgb(217, 119, 6);
+  --fokus-ram: rgb(255, 153, 0);
+  --fokus-kontrast: rgb(15, 44, 89);
+  --input-fokus-bg: rgb(255, 251, 235);
+
+  --success-farg: rgb(21, 128, 61);
+  --varning-farg: rgb(180, 83, 9);
+  --error-farg: rgb(185, 28, 28);
+  --info-farg: rgb(29, 78, 216);
 }
 
 /* NOLLSTÄLLNING AV WEBBLÄSARENS STANDARDMARGINALER */
