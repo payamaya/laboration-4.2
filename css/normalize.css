@@ -161,7 +161,13 @@ p {
   line-height: 1.6;
   max-width: 65ch;
 }
-
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
 /*
 OM DET BEHÖVS
 li {

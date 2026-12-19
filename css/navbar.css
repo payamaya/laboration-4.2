@@ -1,0 +1,168 @@
+site-header {
+  display: block;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+/* SIDHUVUD & NAVIGERING (Mobile-first) */
+.sidhuvud {
+  background-color: var(--nav-bakgrund); /* Byt till red om du vill testa */
+  padding: var(--avstand-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.logotyp-bild {
+  width: 6.8rem;
+  height: auto;
+  display: inline-block;
+}
+/* ANIMATION: Förvandla de tre strecken till ett X när knappen har klassen 'oppen' */
+.meny-knapp.oppen .meny-barre:nth-child(1) {
+  transform: rotate(45deg) translateY(-2px) translateX(2px);
+}
+.meny-knapp.oppen .meny-barre:nth-child(2) {
+  opacity: 0;
+}
+.meny-knapp.oppen .meny-barre:nth-child(3) {
+  transform: rotate(-45deg) translateY(2px) translateX(2px);
+}
+.meny-knapp {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 3rem;
+  height: 2.4rem;
+  padding: 0;
+  z-index: 10;
+}
+
+/* De tre strecken i hamburgarikonen */
+.meny-barre {
+  width: 100%;
+  height: 3px;
+  background-color: var(--text-farg);
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+  transform-origin: left center; /* Säkerställer korrekt X-animation */
+}
+
+/* Dölj navigeringen som standard på mobilen */
+.navigering {
+  display: block;
+  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--primar-farg);
+  padding: var(--avstand-md);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  /* Animera alla ändrngar mjukt under 0.3s */
+  transition: all 0.3s ease-in-out;
+  /* Flyta menyn 100% av sin egen bred åt vänster */
+  transform: translateX(-100%);
+}
+
+/* Visa navigeringen när den har klassen 'oppen' */
+/* .navigering.oppen  */
+.oppen {
+  /* Flytta tillbaka menyn till sin urspringliga position */
+  transform: translateX(0px);
+  /* Animara mjukt tillbaks till sin plats */
+  transition: all 0.3s ease-in-out;
+}
+
+.meny-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-sm);
+  text-align: center;
+}
+
+.meny-lista a {
+  color: var(--vit-farg);
+  font-weight: bold;
+  padding: var(--avstand-sm) var(--avstand-md);
+  display: block;
+  border-radius: 4px;
+}
+
+.meny-lista a.aktiv {
+  background-color: var(--sekundar-farg);
+  color: var(--bakgrund-farg);
+}
+.meny-lista a:hover:not(.aktiv) {
+  color: var(--sekundar-farg);
+}
+
+.meny-lista a {
+  color: var(--vit-farg);
+  font-weight: bold;
+  padding: var(--avstand-sm) var(--avstand-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--avstand-sm);
+  border-radius: 4px;
+}
+
+.meny-ikon {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+/* =====================MEDIA QUERY===================== */
+/* ===================================================== */
+
+/* RESPONSIV ANPASSNING (Datorer & Surfplattor) */
+@media (min-width: 768px) {
+  .meny-knapp {
+    display: none;
+  }
+  .navigering {
+    display: block;
+    position: static;
+    width: auto;
+    padding: 0;
+    box-shadow: none;
+    transform: translateX(0%);
+  }
+  .navigering {
+    animation: none;
+  }
+  .meny-lista {
+    flex-direction: row;
+    gap: var(--avstand-md);
+  }
+}
+/* Dölj IKONER I STÖRRE SKÄRMAR */
+@media (min-width: 768px) {
+  .meny-ikon {
+    display: none;
+  }
+
+  .navigering {
+    position: static;
+    width: auto;
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .meny-lista {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--avstand-md);
+  }
+}
