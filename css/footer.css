@@ -1,0 +1,77 @@
+site-footer {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* MOBILE-FIRST: 1 kolumn staplad vertikalt */
+.sidfot {
+  background-color: var(--nav-bakgrund);
+  color: #ffffff;
+  padding: var(--avstand-xl) var(--avstand-md) var(--avstand-md);
+  width: 100%;
+}
+
+.sidfot-innehall {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-l);
+}
+
+.sidfot-kolumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-sm);
+}
+
+.sidfot-rubrik {
+  font-size: var(--h4-clamp);
+  color: var(--accent-farg);
+}
+
+.sidfot-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-xs);
+}
+
+.sidfot-lista a {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-block;
+  padding: var(--avstand-xs) 0;
+}
+
+.sidfot-lista a:hover,
+.sidfot-lista a.aktiv {
+  color: var(--accent-farg);
+  text-decoration: underline;
+}
+
+.sidfot-botten {
+  max-width: 1200px;
+  margin: var(--avstand-l) auto 0;
+  padding-top: var(--avstand-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  font-size: 1.4rem;
+}
+
+.sidfot-botten p {
+  max-width: none;
+}
+
+/* =========================================
+   TABLET & DESKTOP (>= 768px): 3 kolumner
+   ========================================= */
+@media (min-width: 768px) {
+  .sidfot-innehall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--avstand-xl);
+    align-items: start;
+  }
+}

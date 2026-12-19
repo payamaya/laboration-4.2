@@ -1,5 +1,6 @@
 'use strict'
 
+import { sidor } from './sidor.js'
 // FUNKTION: Generera navigationsmeny
 export function skapaNavigeringsMeny() {
   // Hämta listelementet från HTML-Koden
@@ -7,24 +8,6 @@ export function skapaNavigeringsMeny() {
 
   if (!menyLista) return
   menyLista.innerHTML = ''
-  // Array med webbplats sidor
-  const sidor = [
-    {
-      namn: 'Startsida',
-      lank: 'index.html',
-      logo: '/assets/Fagersta kommun logotyp.png',
-    },
-    {
-      namn: 'konto',
-      lank: 'mittkonto.html',
-      logo: '/assets/Fagersta kommun logotyp.png',
-    },
-    {
-      namn: 'Kontakt',
-      lank: 'kontakt.html',
-      logo: '/assets/Fagersta kommun logotyp.png',
-    },
-  ]
 
   // Hämta aktuella filnam för att kunna markera aktiv sida med index.html fallback
   const nuvarandesida =
@@ -35,24 +18,24 @@ export function skapaNavigeringsMeny() {
     const listElement = document.createElement('li')
     // Skapa en ny länk <a>
     const lankElement = document.createElement('a')
+    lankElement.href = sida.lank
 
     // Kontrollera om länken matchar sidan användaren besöker
     if (nuvarandesida === sida.lank) {
       lankElement.classList.add('aktiv')
     }
     // 2. Skapa <img> för ikonen/logotypen om den finns
-    if (sida.logo) {
-      const logoImg = document.createElement('img')
-      logoImg.src = sida.logo
-      logoImg.alt = ''
-      logoImg.classList.add('meny-ikon')
-      lankElement.appendChild(logoImg)
+    if (sida.ikon) {
+      const ikonImg = document.createElement('img')
+      ikonImg.src = sida.ikon
+      ikonImg.alt = ''
+      ikonImg.classList.add('meny-ikon')
+      lankElement.appendChild(ikonImg)
     }
 
     // 3. Lägg till texten i en <span> och stoppa in i <a>
     const textSpan = document.createElement('span')
     textSpan.textContent = sida.namn
-    lankElement.href = sida.lank
     lankElement.appendChild(textSpan)
 
     // Lägg till länken inuti listelementet och listelementet inuti menyen
@@ -72,7 +55,7 @@ class SiteHeader extends HTMLElement {
       </a>
     </div>
     <!-- Hamburgarknapp för mobila skärmar -->
-    <button class="meny-knapp" id="meny-knapp" aria-label="Öppna navigeringsmeny">
+    <button class="meny-knapp" id="meny-knapp" aria-label="Öppna navigeringsmeny" aria-expanded="false">
       <span class="meny-barre"></span>
       <span class="meny-barre"></span>
       <span class="meny-barre"></span>
