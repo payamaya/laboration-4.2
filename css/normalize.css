@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+/* ANPASSA VARIABLER (Ska hämtas från Figma-designen) */
+:root {
+  color-scheme: dark light;
+
+  /* Färger BRAND */
+  --primar-farg: rgb(1, 25, 45);
+  --nav-bakgrund: rgb(44, 120, 186);
+  --sekundar-farg: rgb(7, 43, 75);
+  --bakgrund-farg: rgb(0, 16, 29);
+  --border-farg: rgb(226, 232, 240);
+  --text-farg: rgb(248, 250, 252);
+  --box-shadow: rgba(33, 34, 35, 0.2) 0px 2px 26px 0px;
+
+  /* UPPMÄRKSAM FÄRG & FOKUS */
+  --accent-farg: rgb(255, 204, 21);
+  --fokus-ram: rgb(255, 204, 21);
+  --fokus-kontrast: rgb(0, 16, 29);
+  --input-fokus-bg: rgb(7, 43, 75);
+
+  /* SEMANTISKA FÄRGER alt + 35 för '#' SYMBOL*/
+  --success-farg: rgb(74, 222, 128);
+  --varning-farg: rgb(251, 191, 36);
+  --error-farg: rgb(248, 113, 113);
+  --info-farg: rgb(96, 165, 250);
+
+  /* AVSTÅND (PADDING & MARGIN) */
+  --avstand-xs: 0.4rem;
+  --avstand-sm: 0.8rem;
+  --avstand-md: 1.6rem;
+  --avstand-l: 2.4rem;
+  --avstand-xl: 3.2rem;
+
+  /* Typografi (1rem = 10px) */
+  --h1-clamp: clamp(3.2rem, 2.5rem + 1.5dvw, 4rem);
+  --h2-clamp: clamp(2.6rem, 2.2rem + 1dvw, 3.2rem);
+  --h3-clamp: clamp(2.1rem, 1.9rem + 0.6dvw, 2.4rem);
+  --h4-clamp: clamp(1.8rem, 1.7rem + 0.3dvw, 2rem);
+  --h5-clamp: clamp(1.6rem, 1.5rem + 0.2dvw, 1.8rem);
+  --h6-clamp: clamp(1.4rem, 1.35rem + 0.15dvw, 1.6rem);
+  --p-clamp: clamp(1.6rem, 1.5rem + 0.25dvw, 1.8rem);
+  --figcaption-clamp: clamp(1.4rem, 1.25rem + 0.15dvw, 1.6rem);
+
+  /* FONT FAMILY % FONT WEIGHT */
+  --font-family-Rubrik: 'Roboto Slab', var(--huvud-typsnitt);
+  --font-family-Text: 'Roboto', var(--huvud-typsnitt);
+  /* FONT WEIGHT FALLBACK */
+  --huvud-typsnitt: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   KOMPLEMENT: LJUST FÄRGTEMA (WCAG-anpassat)
+   ========================================= */
+@media (prefers-color-scheme: light) {
+  :root {
+    --primar-farg: rgb(0, 75, 135);
+    --nav-bakgrund: rgb(15, 44, 89);
+    --sekundar-farg: rgb(230, 238, 246);
+    --bakgrund-farg: rgb(248, 249, 250);
+    --border-farg: rgb(100, 116, 139);
+    --text-farg: rgb(15, 23, 42);
+    --box-shadow: rgba(15, 23, 42, 0.1) 0px 4px 20px 0px;
+
+    /* UPPMÄRKSAM FÄRG & FOKUS */
+    --accent-farg: rgb(217, 119, 6);
+    --fokus-ram: rgb(255, 153, 0);
+    --fokus-kontrast: rgb(15, 44, 89);
+    --input-fokus-bg: rgb(255, 251, 235);
+
+    /* SEMANTISKA FÄRGER (Anpassade för ljus bakgrund) */
+    --success-farg: rgb(21, 128, 61);
+    --varning-farg: rgb(180, 83, 9);
+    --error-farg: rgb(185, 28, 28);
+    --info-farg: rgb(29, 78, 216);
+  }
+}
+
+/* NOLLSTÄLLNING AV WEBBLÄSARENS STANDARDMARGINALER */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-size: 1.6rem;
+  background-color: var(--bakgrund-farg);
+  color: var(--text-farg);
+  line-height: 1.5;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  flex-direction: column;
+  font-family: var(--font-family-Text);
+}
+
+/* TYPSNITT & RUBRIKER */
+h1,
+h2,
+h3,
+strong {
+  font-weight: 700;
+}
+h4,
+h5,
+h6,
+button,
+nav a {
+  font-weight: 600;
+}
+/* HEADING RUBRIK FONT FAMILY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-Rubrik);
+}
+
+/* HEADING STORLEK & HJÖD*/
+h1 {
+  line-height: 1.15;
+  font-size: var(--h1-clamp);
+}
+h2 {
+  line-height: 1.2;
+  font-size: var(--h2-clamp);
+}
+h3 {
+  line-height: 1.25;
+  font-size: var(--h3-clamp);
+}
+h4 {
+  line-height: 1.35;
+  font-size: var(--h4-clamp);
+}
+h5 {
+  line-height: 1.4;
+  font-size: var(--h5-clamp);
+}
+h6 {
+  line-height: 1.45;
+  font-size: var(--h6-clamp);
+}
+p {
+  font-size: var(--p-clamp);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+
+/*
+OM DET BEHÖVS
+li {
+  font-weight: 400;
+}
+li::marker {
+} 
+span {
+  font-size: var(--avstand-md);
+}
+*/
+/* GRUNDLÄGGANDE FOKUS-STIL FÖR ALLA INTERAKTIVA ELEMENT */
+:focus-visible {
+  /* Skapar en tydlig orange/gul ytterram */
+  outline: 3px solid var(--fokus-ram);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--fokus-kontrast);
+  border-radius: var(--avstand-xs);
+}
+
+/* SPECIFIK ANPASSNING FÖR FORMULÄRFÄLT (INPUT, SELECT, TEXTAREA) */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--fokus-ram);
+  outline-offset: 0px;
+  border-color: var(--fokus-kontrast);
+  background-color: var(--input-fokus-bg);
+}
+
+/* TA BORT STANDARDRAMEN VID VANLIG MUSKLICKNING, MEN BEHÅLL FÖR TANGENTBORD */
+:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+/* LAYOUT FÖR HUVUDINNEHÅLL */
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-inline: auto;
+  padding: var(--avstand-sm);
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+  flex: 1;
+}
