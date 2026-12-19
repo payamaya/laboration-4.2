@@ -1,0 +1,83 @@
+/* =========================================
+   ÅTERANVÄNDBARA KNAPPAR (Buttons)
+   ========================================= */
+
+/* Bas-klass Medium för alla knappar och knappliknande länkar e.g button och a */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--avstand-sm);
+  padding: var(--avstand-sm) var(--avstand-l);
+  min-height: 4.4rem; /* WCAG touch-target minimum (44px) */
+  border-radius: 6px;
+  border: 2px solid transparent;
+  font-family: var(--font-family-Text);
+  font-size: var(--p-clamp);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 1. Primär knapp (Huvudåtgärder: "Boka resa", "Skicka") */
+.btn-primar {
+  background-color: var(--accent-farg);
+  color: var(--fokus-kontrast);
+  border-color: var(--accent-farg);
+}
+
+.btn-primar:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* 2. Sekundär knapp (Alternativa val: "Avbryt", "Rensa formulär") */
+.btn-sekundar {
+  background-color: var(--sekundar-farg);
+  color: var(--text-farg);
+  border-color: var(--border-farg);
+}
+
+.btn-sekundar:hover:not(:disabled) {
+  border-color: var(--accent-farg);
+}
+
+/* 3. Varnings- / Ta bort-knapp ("Avboka resa") */
+.btn-danger {
+  background-color: var(--error-farg);
+  color: var(--sekundar-farg);
+  border-color: var(--error-farg);
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+/* Storleksvarianter  */
+.btn-sm {
+  min-height: 3.6rem;
+  padding: var(--avstand-xs) var(--avstand-md);
+  font-size: 1.4rem;
+}
+.btn-lg {
+  min-height: 5.2rem;
+  padding: var(--avstand-md) var(--avstand-xl);
+  font-size: var(--h5-clamp);
+}
+.btn-full {
+  width: 100%;
+}
