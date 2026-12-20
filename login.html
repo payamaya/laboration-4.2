@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="En fiktiv färdtjänst bokningsystem för Fagersta kommun">
-  <title>Login Färdtjänst</title>
+  <title>Logga In Färdtjänst</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/login.js"></script>
@@ -16,18 +16,18 @@
 
   <main>
     <section class="form-container" aria-labelledby="login-rubrik">
-      <h1 id="login-rubrik">Logga in på Mitt konto</h1>
+      <h1 id="login-rubrik">Logga In</h1>
       <p>Ange ditt personnummer och lösenord för att hantera dina färdtjänstresor.</p>
 
       <form id="login-form" class="auth-form" novalidate>
         <div class="form-grupp">
           <label for="personnummer">Personnummer (ÅÅÅÅMMDD-XXXX)</label>
-          <input type="text" id="personnummer" name="personnummer" placeholder="19550412-1234" required>
+          <input type="text" id="personnummer" name="personnummer" placeholder="19550412-1234" autocomplete required>
         </div>
 
         <div class="form-grupp">
           <label for="losenord">Lösenord</label>
-          <input type="password" id="losenord" name="losenord" placeholder="Minst 4 tecken" required>
+          <input type="password" id="losenord" name="losenord" placeholder="Minst 4 tecken" autocomplete required>
         </div>
 
         <p id="login-felmeddelande" class="felmeddelande" role="alert" aria-live="polite"></p>

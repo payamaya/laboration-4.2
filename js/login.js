@@ -1,5 +1,6 @@
 'use strict'
-import { arInloggad, loggaIn } from './auth/auth.js'
+
+import { arInloggad, login } from './auth/auth.js'
 
 document.addEventListener('DOMContentLoaded', () => {
   // Om användaren är Inloggad
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     losenordInput.value = ''
 
     // Spara användarens data i localstorage
-    loggaIn(
+    login(
       {
         personnummer,
         inloggadTid: new Date().toISOString(),

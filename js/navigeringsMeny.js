@@ -1,5 +1,6 @@
+'use strict'
 import { sidor } from './sidor.js'
-// FUNKTION: Generera navigationsmeny
+
 export function skapaNavigeringsMeny() {
   // Hämta listelementet från HTML-Koden
   const menyLista = document.querySelector('#meny-lista')

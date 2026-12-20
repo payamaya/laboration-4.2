@@ -12,7 +12,7 @@ export function arInloggad() {
   return hamtaInloggadAnvandare() !== null
 }
 // Logga in och spara i localstorage
-export function loggaIn(anvandareData, omdirigeraTill = 'mittkonto.html') {
+export function login(anvandareData, omdirigeraTill = 'mittkonto.html') {
   localStorage.setItem(AUTH_KEY, JSON.stringify(anvandareData))
   window.location.href = omdirigeraTill
 }
@@ -23,7 +23,7 @@ export function loggaUt(omdirigeraTill = 'login.html') {
 }
 
 export function kravInloggning(omdirigeraTill = 'login.html') {
-  if (!arInloggad) {
+  if (!arInloggad()) {
     window.location.href = omdirigeraTill
   }
 }

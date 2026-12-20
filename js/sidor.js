@@ -16,4 +16,14 @@ export const sidor = [
     lank: 'kontakt.html',
     ikon: 'assets/icon/phone.svg',
   },
+  {
+    namn: 'Logga In',
+    lank: 'login.html',
+    ikon: 'assets/icon/login.svg',
+  },
+  {
+    namn: 'Mitt Konto',
+    lank: 'mittkonto.html',
+    ikon: 'assets/icon/phone.svg',
+  },
 ]
