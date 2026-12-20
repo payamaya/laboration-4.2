@@ -1,0 +1,35 @@
+.form-container {
+  max-width: 48rem;
+  margin: var(--avstand-xl) auto;
+  padding: var(--avstand-l);
+  background-color: var(--primar-farg);
+  border: 1px solid var(--border-farg);
+  border-radius: var(--avstand-sm);
+  box-shadow: var(--box-shadow);
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-md);
+  margin-top: var(--avstand-md);
+}
+.form-grupp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avstand-xs);
+}
+.auth-form label {
+  font-weight: 600;
+}
+.form-grupp input {
+  padding: var(--avstand-sm) var(--avstand-md);
+  border: 2px solid var(--border-farg);
+  border-radius: var(--avstand-sm);
+  background-color: var(--bakgrund-farg);
+  color: var(--text-farg);
+}
+.felmeddelande {
+  color: var(--error-farg);
+  font-weight: 600;
+  min-height: var(--avstand-xl);
+}
